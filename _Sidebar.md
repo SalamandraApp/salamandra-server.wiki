@@ -1,7 +1,7 @@
 # Index
 - [[Project Structure]]
 - [[Features]]
-- [[REST API docs]]
+- [[REST API]]
 - [[Development]]
 - [[Deployment]]
 
