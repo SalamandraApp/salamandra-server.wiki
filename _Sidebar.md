@@ -1,1 +1,7 @@
-New side bar
+# Index
+- [[Project Structure]]
+- [[Features]]
+- [[REST API docs]]
+- [[Development]]
+- [[Deployment]]
+
