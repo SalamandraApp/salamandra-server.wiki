@@ -34,7 +34,7 @@ _(Protected)_ Create a new user in the system using the information provided. No
 	- Success
 		- 201 CREATED
 		- `application/json` [User](#user)
-	- Error: 400, 401, 403, 500
+	- Error: 400, 401, 403, 409, 500
 
 ## Definitions
 #### User
