@@ -7,3 +7,33 @@ We assume every call that reaches the business logic has been previously authent
 - [[Users API]]
 - [[Exercises API]]
 - [[Workout templates API]]
+
+---
+
+### Template for API Docs
+```markdown
+## Overview
+{
+- [Endpoint name](#endpoint-heading)
+}
+
+## Detailed Endpoints
+{
+#### `Method` `uri`
+`Protected or not` `Description of endpoint`
+- Body Parameters
+- Path Parameters
+- Query Parameters
+- Response
+	- Success
+		- `Success code`
+		- `type` `content`
+	- Error: `List of error codes`
+}
+
+## Definitions
+{
+#### Name
+`json description`
+}
+```
