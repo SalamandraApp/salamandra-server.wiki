@@ -15,7 +15,7 @@ _(Protected)_ Creates a new workout-template for an existing user
 - Response
 	- Success
 		- 201 CREATED
-		- `application/json` [WorkoutTemplate](#workouttemplate)
+		- `application/json` [WkTemplateWithElements](#wktemplatewithelements)
 	- Error: 400, 401, 403, 404, 409, 500
 
 
@@ -43,11 +43,14 @@ _(Protected)_ Return a summary of all templates for a given user
 _(Protected)_ Return a detailed description of a given template for a given user
 - Path Parameters
 	- `workout_template_id` UUID format
-	- `user_id` UUID formt
+	- `user_id` UUID format
+- Query Parameters
+	- `full` true or false (default)
 - Response
 	- Success
 		- 200 OK
-		- `application/json` [GetTemplateResponse](#gettemplateresponse)
+		- if `full` = true `application/json` [WorkoutTemplateFull](#workouttemplatefull)
+		- else `application/json` [WkTemplateWithElements](#wktemplatewithelements)
 	- Error: 400, 401, 403, 500
 
 
@@ -82,7 +85,7 @@ The `elements` array must follow specific rules for the structure to be valid. T
   ]
 }
 ```
-#### GetAllTemplatesResponse
+#### GetAllTemplatesResponse 
 ```json
 {
   "count": "integer",
@@ -97,7 +100,7 @@ The `elements` array must follow specific rules for the structure to be valid. T
   ]
 }
 ```
-#### GetTemplateResponse
+#### WkTemplateWithElements
 ```json
 {
   "id": "string (UUID format)",
@@ -117,6 +120,34 @@ The `elements` array must follow specific rules for the structure to be valid. T
       "weight": "integer",
       "rest": "integer",
       "super_set": "integer or null"
+    }
+  ]
+}
+```
+#### WorkoutTemplateFull
+```json
+{
+  "id": "string (UUID format)",
+  "user_id": "string (UUID format)",
+  "name": "string",
+  "description": "string or null",
+  "date_created": "string (YYYY-MM-DD format)",
+  "elements": [
+    {
+      "id": "string (UUID format)",
+      "workout_template_id": "string (UUID format)",
+      "exercise_id": "string (UUID format)",
+      "position": "integer",
+      "reps": "integer",
+      "sets": "integer",
+      "weight": "integer",
+      "rest": "integer",
+      "super_set": "integer or null",
+      "exercise_name": "string",
+      "main_muscle_group": "integer or null",
+      "secondary_muscle_group": "integer or null",
+      "necessary_equipment": "integer or null",
+      "exercise_type": "integer or null"
     }
   ]
 }
