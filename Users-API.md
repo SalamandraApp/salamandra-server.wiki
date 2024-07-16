@@ -6,7 +6,7 @@
 ## Detailed Endpoints
 
 #### GET /users/{user_id}
-_(Authenticated)_ Return user with corresponding id
+Return user with corresponding id
 - Path Parameters
 	- `user_id` UUID format
 - Response
@@ -20,7 +20,7 @@ _(Authenticated)_ Return user with corresponding id
 
 
 #### GET /users?username=
-_(Authenticated)_ Return list of condensed user information given search the term
+Return list of condensed user information given search the term
 - Query Parameters
 	- `username` username of the user to search for
 - Response
@@ -33,7 +33,7 @@ _(Authenticated)_ Return list of condensed user information given search the ter
 	
 
 #### POST /users
-_(Authenticated)_ Create a new user in the system using the information provided. Note: The user must have been previously registered in authentication service
+_(Protected)_ Create a new user in the system using the information provided. Note: The user must have been previously registered in authentication service
 - Body Parameters
 	- `CreateUserRequest` [CreateUserRequest](#createuserrequest)
 - Response
