@@ -1,7 +1,7 @@
 ## Overview
 - [Get user](#get-usersuser_id)
-- [Search User](#get-usersusername)
-- [Create User](#post-users)
+- [Search users](#get-usersusername)
+- [Create user](#post-users)
 
 ## Detailed Endpoints
 
