@@ -36,7 +36,7 @@ _(Protected)_ Create a new user in the system using the information provided. No
 		- `application/json` [User](#user)
 	- Error: 400, 401, 403, 500
 
-### Definitions
+## Definitions
 #### User
 ```json
 {
