@@ -1,11 +1,13 @@
 ## Overview
-- [Create workout-template](#endpoint-heading)
-
+- [Create workout-template](#post-usersuser_idworkout-templates)
+- [Delete workout-template](#delete-usersuser_idworkout-templatesworkout_template_id)
+- [Get all workout-template](#get-usersuser_idworkout-templates)
+- [Get workout-template](#get-usersuser_idworkout-templatesworkout_template_id)
 
 ## Detailed Endpoints
 
 #### POST /users/{user_id}/workout-templates
-_Protected_ reates a new workout-template for an existing user
+_(Protected)_ Creates a new workout-template for an existing user
 - Path Parameters
 	- `user_id` UUID format
 - Body Parameters
@@ -14,9 +16,108 @@ _Protected_ reates a new workout-template for an existing user
 	- Success
 		- 201 CREATED
 		- `application/json` [WorkoutTemplate](#workouttemplate)
-	- Error: `List of error codes`
+	- Error: 400, 401, 403, 404, 409, 500
+
+
+#### DELETE /users/{user_id}/workout-templates/{workout_template_id}
+_(Protected)_ Delete a user's workout template with corresponding user id and template id
+- Path Parameters
+	- `workout_template_id` UUID format
+	- `user_id` UUID format
+- Response
+	- Success
+		- 204 NO CONTENT
+	- Error: 400, 404, 500
+
+#### GET /users/{user_id}/workout-templates
+_(Protected)_ Return a summary of all templates for a given user
+- Path Parameters
+	- `user_id` UUID format
+- Response
+	- Success
+		- 200 OK
+		- `application/json` [GetAllTemplatesResponse](#getalltemplatesresponse)
+	- Error: 400, 401, 403, 500
+
+#### GET /users/{user_id}/workout-templates/{workout_template_id}
+_(Protected)_ Return a detailed description of a given template for a given user
+- Path Parameters
+	- `workout_template_id` UUID format
+	- `user_id` UUID formt
+- Response
+	- Success
+		- 200 OK
+		- `application/json` [GetTemplateResponse](#gettemplateresponse)
+	- Error: 400, 401, 403, 500
 
 
 ## Definitions
-#### Name
-`json description`
+#### WorkoutTemplate
+```json
+{
+  "id": "string (UUID format)",
+  "user_id": "string (UUID format)",
+  "name": "string",
+  "description": "string or null",
+  "date_created": "string (YYYY-MM-DD format)"
+}
+```
+#### CreateWkTemplateRequest
+The `elements` array must follow specific rules for the structure to be valid. The position of the exercises should range from 0 to n, without any missing spots or repetitions. Superset values should range from 0 to m, with at least two exercises sharing the same superset value. Additionally, for a given superset value, all exercises must have sequential position values.
+```json
+{
+  "name": "string",
+  "description": "string or null",
+  "date_created": "string (YYYY-MM-DD format)",
+  "elements": [
+    {
+      "exercise_id": "string (UUID format)",
+      "position": "integer",
+      "reps": "integer",
+      "sets": "integer",
+      "weight": "integer",
+      "rest": "integer",
+      "super_set": "integer or null"
+    }
+  ]
+}
+```
+#### GetAllTemplatesResponse
+```json
+{
+  "count": "integer",
+  "templates": [
+    {
+      "id": "string (UUID format)",
+      "user_id": "string (UUID format)",
+      "name": "string",
+      "description": "string or null",
+      "date_created": "string (YYYY-MM-DD format)"
+    }
+  ]
+}
+```
+#### GetTemplateResponse
+```json
+{
+  "id": "string (UUID format)",
+  "user_id": "string (UUID format)",
+  "name": "string",
+  "description": "string or null",
+  "date_created": "string (YYYY-MM-DD format)",
+  "elements": [
+    {
+      "id": "string (UUID format)",
+      "workout_template_id": "string (UUID format)",
+      "exercise_id": "string (UUID format)",
+      "exercise_name": "string",
+      "position": "integer",
+      "reps": "integer",
+      "sets": "integer",
+      "weight": "integer",
+      "rest": "integer",
+      "super_set": "integer or null"
+    }
+  ]
+}
+```
