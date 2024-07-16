@@ -13,11 +13,7 @@ Return user with corresponding id
 	- Success
 		- 200 OK
 		- `application/json` [User](#user)
-	- Errors
-		- 400 BAD REQUEST
-		- 404 NOT FOUND
-		- 500 INTERNAL SERVER ERROR
-
+	- Errors: 400, 404, 500
 
 #### GET /users?username=
 Return list of condensed user information given search the term
@@ -27,9 +23,7 @@ Return list of condensed user information given search the term
 	- Success
 		- 200 OK
 		- `application/json` List[[UserInfo](#userinfo)]
-	- Errors
-		- 400 BAD REQUEST
-		- 500 INTERNAL SERVER ERROR
+	- Errors: 400, 500
 	
 
 #### POST /users
@@ -40,12 +34,7 @@ _(Protected)_ Create a new user in the system using the information provided. No
 	- Success
 		- 201 CREATED
 		- `application/json` [User](#user)
-	- Error
-		- 400 BAD REQUEST
-		- 401 UNAUTHORIZED
-		- 403 FORBIDDEN
-		- 500 INTERNAL SERVER ERROR 
-
+	- Error: 400, 401, 403, 500
 
 ### Definitions
 #### User
