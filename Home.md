@@ -6,10 +6,10 @@ Below is the current status of the documentation progress:
 
 || Section | Subsection
 |-|-|-|
-| ⏳ Not done | Project Structure | |
-| ⏳ Not done | Features | |
-| ✅ Up to date | REST API | |
+| ⏳ Not done   | [[Project Structure]] | |
+| ⏳ Not done   | [[Features]] | |
+| ✅ Up to date | [[REST API]] | |
 | ✅ Up to date | - | Users |
 | ✅ Up to date | - | Workout-templates |
 | ✅ Up to date | - | Exercises |
-| ⏳ Not done   | Development ||
+| ⏳ Not done   | [[Development]] ||
