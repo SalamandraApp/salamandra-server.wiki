@@ -1,1 +1,15 @@
-Welcome to the salamandra-server wiki!
+![rust_banner](https://github.com/SalamandraApp/salamandra-server/blob/main/rust_banner.png)
+
+# Welcome to our wiki!
+
+Below is the current status of the documentation progress:
+
+|| Section | Subsection
+|-|-|-|
+| ⏳ Not done | Project Structure | |
+| ⏳ Not done | Features | |
+| ✅ Up to date | REST API | |
+| ✅ Up to date | - | Users |
+| ✅ Up to date | - | Workout-templates |
+| ✅ Up to date | - | Exercises |
+| ⏳ Not done   | Development ||
