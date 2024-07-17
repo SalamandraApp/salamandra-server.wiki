@@ -23,4 +23,4 @@ salamandra-server/
 # Each resource
 - Its own `lib/db/resource_db` and `lib/models/resource_models`
 - Subdirectory `/bin/resource` that corresponds to a different lambda function
-- The entrypoint for the function routes using regex to each function, which corresponds to a different endpoint for that resource
+- The entrypoint for the function routes using regex to each handler file, which corresponds to a different endpoint for that resource
