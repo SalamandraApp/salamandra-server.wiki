@@ -113,7 +113,6 @@ The `elements` array must follow specific rules for the structure to be valid. T
       "id": "string (UUID format)",
       "workout_template_id": "string (UUID format)",
       "exercise_id": "string (UUID format)",
-      "exercise_name": "string",
       "position": "integer",
       "reps": "integer",
       "sets": "integer",
