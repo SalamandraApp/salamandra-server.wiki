@@ -3,5 +3,4 @@
 - #### [[Features]]
 - #### [[REST API]]
 - #### [[Development]]
-- #### [[Deployment]]
 
