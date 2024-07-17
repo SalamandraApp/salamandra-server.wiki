@@ -6,7 +6,7 @@ Below is the current status of the documentation progress:
 
 || Section | Subsection
 |-|-|-|
-| ⏳ Not done   | [[Project Structure]] | |
+| ✅ Up to date | [[Project Structure]] | |
 | ⏳ Not done   | [[Features]] | |
 | ✅ Up to date | [[REST API]] | |
 | ✅ Up to date | - | Users |
