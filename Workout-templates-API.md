@@ -66,7 +66,7 @@ _(Protected)_ Return a detailed description of a given template for a given user
 }
 ```
 #### CreateWkTemplateRequest
-The `elements` array must follow specific rules for the structure to be valid. The position of the exercises should range from 0 to n, without any missing spots or repetitions. Superset values should range from 0 to m, with at least two exercises sharing the same superset value. Additionally, for a given superset value, all exercises must have sequential position values.
+The `elements` array must follow specific rules for the structure to be valid. The position of the exercises should range from 0 to n, without any missing spots or repetitions. Superset values should range from 0 to m, with at least two exercises sharing the same superset value. All values for sets and reps must be above 0. Additionally, for a given superset value, all exercises must have sequential position values.
 ```json
 {
   "name": "string",
@@ -75,11 +75,11 @@ The `elements` array must follow specific rules for the structure to be valid. T
   "elements": [
     {
       "exercise_id": "string (UUID format)",
-      "position": "integer",
-      "reps": "integer",
-      "sets": "integer",
-      "weight": "integer",
-      "rest": "integer",
+      "position": "unsigned int",
+      "reps": "unsigned int",
+      "sets": "unsigned int",
+      "weight": "float",
+      "rest": "unsigned int",
       "super_set": "integer or null"
     }
   ]
@@ -113,11 +113,11 @@ The `elements` array must follow specific rules for the structure to be valid. T
       "id": "string (UUID format)",
       "workout_template_id": "string (UUID format)",
       "exercise_id": "string (UUID format)",
-      "position": "integer",
-      "reps": "integer",
-      "sets": "integer",
-      "weight": "integer",
-      "rest": "integer",
+      "position": "unsigned int",
+      "reps": "unsigned int",
+      "sets": "unsigned int",
+      "weight": "float",
+      "rest": "unsigned int",
       "super_set": "integer or null"
     }
   ]
@@ -136,11 +136,11 @@ The `elements` array must follow specific rules for the structure to be valid. T
       "id": "string (UUID format)",
       "workout_template_id": "string (UUID format)",
       "exercise_id": "string (UUID format)",
-      "position": "integer",
-      "reps": "integer",
-      "sets": "integer",
-      "weight": "integer",
-      "rest": "integer",
+      "position": "unsigned int",
+      "reps": "unsigned int",
+      "sets": "unsigned int",
+      "weight": "float",
+      "rest": "unsigned int",
       "super_set": "integer or null",
       "exercise_name": "string",
       "main_muscle_group": "integer or null",
