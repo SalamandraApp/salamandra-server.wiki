@@ -12,7 +12,10 @@ Return exercise with corresponding id
 	- Success
 		- 200 OK
 		- `application/json` [Exercise](#exercise)
-	- Error: 400, 404, 500
+	- Error:
+		- 400 BAD REQUEST, `exercise_id` doesn't follow UUID format
+		- 404 NOT FOUND, no exercise exists with given id
+		- 500 INTERNAL SERVER ERROR
 
 #### GET /exercises?name=
 Return list of exercises given search term
@@ -22,7 +25,9 @@ Return list of exercises given search term
 	- Success
 		- 200 OK
 		- `application/json` List[[Exercise](#exercise)]
-	- Error: 400, 500
+	- Error:
+		- 400 BAD REQUESTS, didn't include correct query parameters
+		- 500 INTERNAL SERVER ERROR
 
 ## Definitions
 #### Exercise
