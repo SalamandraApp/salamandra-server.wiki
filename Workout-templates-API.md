@@ -16,8 +16,12 @@ _(Protected)_ Creates a new workout-template for an existing user
 	- Success
 		- 201 CREATED
 		- `application/json` [WkTemplateWithElements](#wktemplatewithelements)
-	- Error: 400, 401, 403, 404, 409, 500
-
+	- Error: 
+		- 400 BAD REQUEST, invalid payload format
+		- 401 UNAUTHORIZED, didn't include correct auth header (which should have been already validated)
+		- 403 FORBIDDEN, `sub` claim in JWT doesn't match with given `user_id`
+		- 404 NOT FOUND, at least one exercise referenced in payload doesn't exist
+		- 500 INTERNAL SERVER ERROR
 
 #### DELETE /users/{user_id}/workout-templates/{workout_template_id}
 _(Protected)_ Delete a user's workout template with corresponding user id and template id
@@ -28,6 +32,9 @@ _(Protected)_ Delete a user's workout template with corresponding user id and te
 	- Success
 		- 204 NO CONTENT
 	- Error: 400, 404, 500
+		- 400 BAD REQUEST, at least one id doesn't follow UUID format
+		- 404 NOT FOUND, no workout-template exists with given id (for this user)
+		- 500 INTERNAL SERVER ERROR
 
 #### GET /users/{user_id}/workout-templates
 _(Protected)_ Return a summary of all templates for a given user
@@ -37,7 +44,12 @@ _(Protected)_ Return a summary of all templates for a given user
 	- Success
 		- 200 OK
 		- `application/json` [GetAllTemplatesResponse](#getalltemplatesresponse)
-	- Error: 400, 401, 403, 500
+	- Error:
+		- 400 BAD REQUEST, `user_id` doesn't follow UUID format
+		- 401 UNAUTHORIZED, didn't include correct auth header (which should have been already validated)
+		- 403 FORBIDDEN, `sub` claim in JWT doesn't match with given `user_id`
+		- 404 NOT FOUND, no user exists with given id
+		- 500 INTERNAL SERVER ERROR
 
 #### GET /users/{user_id}/workout-templates/{workout_template_id}
 _(Protected)_ Return a detailed description of a given template for a given user
@@ -51,7 +63,12 @@ _(Protected)_ Return a detailed description of a given template for a given user
 		- 200 OK
 		- if `full` = true `application/json` [WorkoutTemplateFull](#workouttemplatefull)
 		- else `application/json` [WkTemplateWithElements](#wktemplatewithelements)
-	- Error: 400, 401, 403, 500
+	- Error: 
+		- 400 BAD REQUEST, at least one id doesn't follow UUID format
+		- 401 UNAUTHORIZED, didn't include correct auth header (which should have been already validated)
+		- 403 FORBIDDEN, `sub` claim in JWT doesn't match with given `user_id`
+		- 404 NOT FOUND, no workout-template exists with given id (for this user)
+		- 500 INTERNAL SERVER ERROR
 
 
 ## Definitions
