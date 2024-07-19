@@ -41,7 +41,7 @@ _(Protected)_ Create a new user in the system using the information provided. No
 		- `application/json` [User](#user)
 	- Error: 
 		- 400 BAD REQUEST, invalid payload format
-		- 401 UNAUTHORIZED, request doesn't include correct authorization header (which should have been validate by API Gateway)
+		- 401 UNAUTHORIZED, request doesn't include correct authorization header (which should have been already validated)
 		- 403 FORBIDDEN, `sub` claim in JWT doesn't match with `user_id` in payload
 		- 409 CONFLICT, there already exists a user with the given id
 		- 500 INTERNAL SERVER ERROR
