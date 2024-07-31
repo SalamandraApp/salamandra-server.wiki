@@ -1,6 +1,6 @@
 ![rust_banner](https://github.com/SalamandraApp/salamandra-server/blob/main/rust_banner.png)
 
-# Welcome to our wiki!
+# Welcome to Salamandra's server wiki!
 
 Below is the current status of the documentation progress:
 
