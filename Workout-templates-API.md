@@ -92,7 +92,7 @@ The `elements` array must follow specific rules for the structure to be valid. T
       "position": "unsigned int",
       "reps": "unsigned int",
       "sets": "unsigned int",
-      "weight": "float",
+      "weight": "float or null",
       "rest": "unsigned int",
       "super_set": "integer or null"
     }
@@ -130,7 +130,7 @@ The `elements` array must follow specific rules for the structure to be valid. T
       "position": "unsigned int",
       "reps": "unsigned int",
       "sets": "unsigned int",
-      "weight": "float",
+      "weight": "float or null",
       "rest": "unsigned int",
       "super_set": "integer or null"
     }
@@ -153,7 +153,7 @@ The `elements` array must follow specific rules for the structure to be valid. T
       "position": "unsigned int",
       "reps": "unsigned int",
       "sets": "unsigned int",
-      "weight": "float",
+      "weight": "float or null",
       "rest": "unsigned int",
       "super_set": "integer or null",
       "exercise_name": "string",
