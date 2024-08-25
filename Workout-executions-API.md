@@ -1,6 +1,6 @@
 ## Overview
 - [Get workout-execution](#get-usersuser_idworkout-executionsworkout_execution_id)
-- [Create workout-execution](#post-usersuser_idworkout-templates)
+- [Create workout-execution](#post-usersuser_idworkout-executions)
 
 ## Detailed Endpoints
 
