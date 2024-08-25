@@ -13,7 +13,6 @@ Return exercise with corresponding id
 		- 200 OK
 		- `application/json` [Exercise](#exercise)
 	- Error:
-		- 400 BAD REQUEST, `exercise_id` doesn't follow UUID format
 		- 404 NOT FOUND, no exercise exists with given id
 		- 500 INTERNAL SERVER ERROR
 
