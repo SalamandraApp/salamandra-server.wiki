@@ -14,7 +14,6 @@ Return user with corresponding id
 		- 200 OK
 		- `application/json` [User](#user)
 	- Errors:
-		- 400 BAD REQUEST, `user_id` doesn't follow UUID format
 		- 404 NOT FOUND, no user exists with given id
 		- 500 INTERNAL SERVER ERROR
 
