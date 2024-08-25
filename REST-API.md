@@ -7,6 +7,7 @@ We assume every call that reaches the business logic has been previously authent
 - [[Users API]]
 - [[Exercises API]]
 - [[Workout templates API]]
+- [[Workout executions API]]
 
 ---
 
