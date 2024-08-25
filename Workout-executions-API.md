@@ -1,9 +1,28 @@
 ## Overview
-- [Get workout-execution](#endpoint-heading)
+- [Get workout-execution](#get-usersuser_idworkout-executionsworkout_execution_id)
+- [Create workout-execution](#post-usersuser_idworkout-templates)
 
 ## Detailed Endpoints
 
-#### GET /users/{user_id}/workout-execution/{workout_execution_id}
+
+#### POST /users/{user_id}/workout-executions
+_(Protected)_ Creates a new workout-execution for an existing user
+- Path Parameters
+	- `user_id` UUID format
+- Body Parameters
+	- `CreateWkExecutionRequest` [CreateWkExecutionRequest](#createwkexecutionrequest)
+- Response
+	- Success
+		- 201 CREATED
+		- `application/json` [WkExecutionWithElements](#wkexecutionwithelements)
+	- Error: 
+		- 400 BAD REQUEST, invalid payload format
+		- 401 UNAUTHORIZED, didn't include correct auth header (which should have been already validated)
+		- 403 FORBIDDEN, `sub` claim in JWT doesn't match with given `user_id`
+		- 404 NOT FOUND, at least one exercise referenced in payload doesn't exist
+		- 500 INTERNAL SERVER ERROR
+
+#### GET /users/{user_id}/workout-executions/{workout_execution_id}
 _(Protected)_ Return a detailed description of a given execution for a given user
 - Path Parameters
 	- `workout_execution_id` UUID format
@@ -69,6 +88,28 @@ _(Protected)_ Return a detailed description of a given execution for a given use
       "secondary_muscle_group": "integer or null",
       "necessary_equipment": "integer or null",
       "exercise_type": "integer or null"
+    }
+  ]
+}
+```
+
+#### CreateWkExecutionRequest
+TBD
+```json
+{
+  "workout_template_id": "string (UUID format)",
+  "survey": "unsigned integer",
+  "date": "string (YYYY-MM-DD format)",
+  "elements": [
+    {
+      "exercise_id": "string (UUID format)",
+      "position": "unsigned int",
+      "reps": "unsigned int",
+      "set_number": "unsigned int",
+      "weight": "float or null",
+      "rest": "unsigned int",
+      "super_set": "integer or null"
+      "time": "integer",
     }
   ]
 }
