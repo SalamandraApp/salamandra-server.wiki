@@ -32,7 +32,6 @@ _(Protected)_ Delete a user's workout template with corresponding user id and te
 	- Success
 		- 204 NO CONTENT
 	- Error: 400, 404, 500
-		- 400 BAD REQUEST, at least one id doesn't follow UUID format
 		- 404 NOT FOUND, no workout-template exists with given id (for this user)
 		- 500 INTERNAL SERVER ERROR
 
@@ -45,7 +44,6 @@ _(Protected)_ Return a summary of all templates for a given user
 		- 200 OK
 		- `application/json` [GetAllTemplatesResponse](#getalltemplatesresponse)
 	- Error:
-		- 400 BAD REQUEST, `user_id` doesn't follow UUID format
 		- 401 UNAUTHORIZED, didn't include correct auth header (which should have been already validated)
 		- 403 FORBIDDEN, `sub` claim in JWT doesn't match with given `user_id`
 		- 404 NOT FOUND, no user exists with given id
@@ -64,7 +62,6 @@ _(Protected)_ Return a detailed description of a given template for a given user
 		- if `full` = true `application/json` [WorkoutTemplateFull](#workouttemplatefull)
 		- else `application/json` [WkTemplateWithElements](#wktemplatewithelements)
 	- Error: 
-		- 400 BAD REQUEST, at least one id doesn't follow UUID format
 		- 401 UNAUTHORIZED, didn't include correct auth header (which should have been already validated)
 		- 403 FORBIDDEN, `sub` claim in JWT doesn't match with given `user_id`
 		- 404 NOT FOUND, no workout-template exists with given id (for this user)
