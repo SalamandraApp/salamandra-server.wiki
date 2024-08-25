@@ -11,5 +11,6 @@ Below is the current status of the documentation progress:
 | ✅ Up to date | [[REST API]] | |
 | ✅ Up to date | - | Users |
 | ✅ Up to date | - | Workout-templates |
+| ✅ Up to date | - | Workout-executions |
 | ✅ Up to date | - | Exercises |
 | ⏳ Not done   | [[Development]] ||
