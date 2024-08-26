@@ -97,7 +97,7 @@ _(Protected)_ Return a detailed description of a given execution for a given use
 The `elements` array must follow specific rules for the structure to be valid. (Sequential starts at 1)
 - The position is sequential without repetitions
 - Exercise number is sequential with repetitions. 
-- Set number, when sorted by position, should increase without repetitions for each exercise number. Also, when sorted by position, set numbers should be strictly increase with repetitions for all rows in the same super set
+- Set number, when sorted by position, should increase without repetitions for each exercise number. Also, when sorted by position, set numbers should never decrease in the same super set
 - Superset is sequential, with at least two different values of exercise number sharing the same superset value. Additionally, for a given superset value, all rows must have sequential position values. 
 - All values for sets and reps must be above 0. If weight is not none, it also must be above 0.0. No negative values are accepted, all integers are capped at i16 and floats at f32
 ```json
