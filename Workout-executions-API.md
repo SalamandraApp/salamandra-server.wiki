@@ -94,7 +94,11 @@ _(Protected)_ Return a detailed description of a given execution for a given use
 ```
 
 #### CreateWkExecutionRequest
-TBD
+The `elements` array must follow specific rules for the structure to be valid. (Sequential starts at 1)
+- The position is sequential without repetitions
+- Exercise number is sequential with repetitions. For a given super set, the set number must be in increasing order when sorted by position
+- Superset is sequential, with at least two different values of exercise number sharing the same superset value. Additionally, for a given superset value, all rows must have sequential position values. 
+- All values for sets and reps must be above 0. If weight is not none, it also must be above 0.0. No negative values are accepted, all integers are capped at i16 and floats at f32
 ```json
 {
   "workout_template_id": "string (UUID format)",
