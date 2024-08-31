@@ -109,7 +109,7 @@ The `elements` array must follow specific rules for the structure to be valid. (
     {
       "exercise_id": "string (UUID format)",
       "position": "unsigned int",
-      "exercise_number "unsigned int",
+      "exercise_number": "unsigned int",
       "reps": "unsigned int",
       "set_number": "unsigned int",
       "weight": "float or null",
