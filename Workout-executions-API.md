@@ -99,7 +99,7 @@ The `elements` array must follow specific rules for the structure to be valid. (
 - Exercise number is sequential with repetitions. 
 - Set number, when sorted by position, should increase without repetitions for each exercise number. Also, when sorted by position, set numbers should never decrease in the same super set
 - Superset is sequential, with at least two different values of exercise number sharing the same superset value. Additionally, for a given superset value, all rows must have sequential position values. 
-- All values for sets and reps must be above 0. If weight is not none, it also must be above 0.0. No negative values are accepted, all integers are capped at i16 and floats at f32
+- All values for set_number and reps must be above 0. No negative values are accepted, all integers are capped at i16 and floats at f32
 ```json
 {
   "workout_template_id": "string (UUID format)",
