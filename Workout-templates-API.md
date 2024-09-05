@@ -80,7 +80,7 @@ _(Protected)_ Return a detailed description of a given template for a given user
 }
 ```
 #### CreateWkTemplateRequest
-The `elements` array must follow specific rules for the structure to be valid. The position of the exercises should range from 1 to n, without any missing spots or repetitions. Superset values should range from 1 to m, with at least two exercises sharing the same superset value. Additionally, for a given superset value, all exercises must have sequential position values. All values for sets and reps must be above 0. No negative values are accepted, all integers are capped at i16 and floats at f32
+The `elements` array must follow specific rules for the structure to be valid. The position of the exercises should range from 0 to n, without any missing spots or repetitions. Superset values should range from 0 to m, with at least two exercises sharing the same superset value. Additionally, for a given superset value, all exercises must have sequential position values. All values for sets and reps must be above 0. No negative values are accepted, all integers are capped at i16 and floats at f32
 ```json
 {
   "name": "string",
