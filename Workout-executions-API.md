@@ -94,7 +94,7 @@ _(Protected)_ Return a detailed description of a given execution for a given use
 ```
 
 #### CreateWkExecutionRequest
-The `elements` array must follow specific rules for the structure to be valid. (Sequential starts at 1)
+The `elements` array must follow specific rules for the structure to be valid. (Sequential starts at 0)
 - The position is sequential without repetitions
 - Exercise number is sequential with repetitions. 
 - Set number, when sorted by position, should increase without repetitions for each exercise number. Also, when sorted by position, set numbers should never decrease in the same super set
